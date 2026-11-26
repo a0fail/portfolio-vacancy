@@ -1,0 +1,301 @@
+.project-process { margin-block: 32px; min-width: 0; }
+.project-process .process-heading {
+  margin: 0 0 24px; font: 400 var(--text-art-subheading)/1.3 'Inglobal', sans-serif;
+  color: inherit; text-wrap: balance;
+}
+.process-track {
+  display: grid; grid-template-columns: repeat(var(--process-count), minmax(0, 1fr));
+  gap: 16px; position: relative; list-style: none; padding: 0; margin: 0;
+}
+.process-track::before {
+  content: ''; position: absolute; top: 25px;
+  left: calc(50% / var(--process-count)); right: calc(50% / var(--process-count));
+  height: 1px; background: var(--purple); pointer-events: none;
+}
+.process-track > li { min-width: 0; position: relative; }
+.process-step {
+  position: relative; display: grid; justify-items: center; align-content: start;
+  gap: 14px; width: 100%; height: 100%; padding: 0 8px 8px;
+  border: 0; border-radius: 8px; background: transparent; color: var(--muted);
+  font-size: var(--text-control); line-height: 1.45;
+  transition: color 180ms ease;
+}
+.process-number {
+  display: grid; place-items: center; width: 50px; height: 50px;
+  border-radius: 50%; background: var(--sage); color: var(--bg);
+  font-size: var(--text-work-title); font-weight: 600; font-variant-numeric: tabular-nums;
+  outline: 1px solid transparent; outline-offset: 4px;
+  transition: transform 180ms ease
+  /* , 
+  outline-color 180ms ease */
+  ;
+}
+.process-step-name { width: 100%; text-align: center; text-wrap: balance; overflow-wrap: anywhere; }
+.process-chevron {
+  position: absolute; top: 18px; left: calc(50% + 31px); width: 14px; height: 14px;
+  background: var(--bg); border-radius: 50%; fill: none; stroke: currentColor; stroke-width: 1.5;
+  stroke-linecap: round; stroke-linejoin: round; transition: transform 180ms ease;
+}
+.process-step[aria-expanded="true"], .process-step:focus-visible { color: var(--sage); }
+.process-step[aria-expanded="true"] .process-number, .process-step:focus-visible .process-number { outline-color: var(--sage); }
+.process-step[aria-expanded="true"] .process-chevron { transform: rotate(180deg); }
+.process-step:focus-visible { outline: 2px solid var(--sage); outline-offset: 5px; }
+@media (hover: hover) {
+  .process-step:hover { color: var(--sage); }
+  .process-step:hover .process-number { transform: translateY(-2px); }
+}
+
+/* Плавное раскрытие с изменением высоты */
+
+.process-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  margin-top: 0;
+  opacity: 0;
+
+  transition:
+    grid-template-rows 420ms cubic-bezier(.2, .7, .2, 1),
+    margin-top 420ms cubic-bezier(.2, .7, .2, 1),
+    opacity 300ms ease;
+}
+
+.process-panel.is-open {
+  grid-template-rows: 1fr;
+  margin-top: 20px;
+  opacity: 1;
+}
+
+.process-panel-clip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.process-panel-content {
+  padding: 22px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+/* Чуть более плавное появление текста */
+
+.process-panel p {
+  animation: process-text-in 260ms ease both;
+}
+
+.process-panel p, .process-ai dd, .process-ai p {
+  margin: 0; max-width: var(--text-measure); font-size: var(--text-body); line-height: var(--leading-body);
+  color: var(--muted); white-space: pre-line; text-wrap: pretty; overflow-wrap: anywhere;
+}
+.process-panel p { animation: process-text-in 180ms ease; }
+.process-ai { margin-top: 24px; padding-left: 18px; border-left: 2px solid var(--line); }
+.process-ai-title { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; color: var(--sage); font-size: var(--text-control); line-height: 1.5; }
+.process-ai-title svg { width: 20px; height: 20px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.4; }
+/* .process-ai dl { margin: 0; }
+.process-ai dl > div + div { margin-top: 12px; }
+.process-ai dt { color: var(--muted); font-size: var(--text-secondary); line-height: 1.5; font-weight: 600; margin-bottom: 4px; } */
+.process-ai-items p {
+  margin: 0;
+  line-height: var(--leading-body);
+}
+
+.process-ai-category {
+  font-weight: 400;
+  color: inherit;
+}
+.process-track--flow { grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); row-gap: 24px; }
+.process-track--flow::before { display: none; }
+@keyframes process-text-in { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 620px) {
+  .process-track,
+  .process-track--four,
+  .process-track--flow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  /* Вертикальная линия между этапами */
+  .process-track::before,
+  .process-track--flow::before {
+    display: block;
+    top: 30px;
+    bottom: 30px;
+    left: 19px;
+    right: auto;
+    width: 2px;
+    height: auto;
+    background: var(--line);
+  }
+
+  /* Убираем перестановку этапов в змейку */
+  .process-track--four > li:nth-child(3),
+  .process-track--four > li:nth-child(4) {
+    grid-row: auto;
+    grid-column: auto;
+  }
+
+  /* Убираем горизонтальные стрелки змейки */
+  .process-track--four > li::after {
+    content: none;
+  }
+
+  /* Кружок — название — шеврон */
+  .process-step {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr) 16px;
+    align-items: center;
+    justify-items: stretch;
+    gap: 14px;
+
+    width: 100%;
+    height: auto;
+    min-height: 62px;
+    padding: 10px 4px 10px 0;
+
+    text-align: left;
+  }
+
+  .process-number {
+    position: relative;
+    z-index: 1;
+    width: 40px;
+    height: 40px;
+  }
+
+  .process-step-name {
+    width: auto;
+    text-align: left;
+    text-wrap: pretty;
+  }
+
+  .process-chevron {
+    position: static;
+    width: 14px;
+    height: 14px;
+    background: transparent;
+    border-radius: 0;
+    justify-self: end;
+  }
+
+  .process-panel {
+    margin-top: 16px;
+  }
+  .process-panel-content {
+    padding: 16px;
+  }
+
+  .process-ai {
+    padding-left: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-process *, .project-process *::before, .project-process *::after { animation: none !important; transition: none !important; }
+  .process-step:hover .process-number { transform: none; }
+}
+
+/* Компактная пометка для работ без генеративного ИИ */
+.process-ai--manual .process-ai-title {
+  margin-bottom: 0;
+}
+
+.process-ai {
+  margin-top: 0;
+  margin-bottom: 24px;
+}
+
+.process-number {
+  position: relative;
+}
+
+.process-number::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+
+  border: 2px solid var(--sage);
+  border-radius: 50%;
+
+  opacity: 0;
+  transform: scale(.82);
+
+  transition:
+    opacity 280ms ease,
+    transform 280ms cubic-bezier(.2, .7, .2, 1);
+
+  pointer-events: none;
+}
+
+.process-step[aria-expanded="true"] .process-number::after,
+.process-step:focus-visible .process-number::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+
+.process-panel p {
+  animation: process-text-in 260ms ease both;
+}
+
+@keyframes process-panel-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes process-text-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.process-panel {
+  width: 100%;
+}
+
+.process-panel p {
+  width: 100%;
+  max-width: none;
+}
+
+
+/* Плавная смена описаний внутри раскрытой панели */
+
+.process-panel .process-description {
+  opacity: 0;
+  transform: translateY(3px);
+
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease;
+
+  animation: none;
+}
+
+.process-panel .process-description.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+
+  transition-duration: 260ms;
+}
+
+
+/* Плавное изменение высоты при переключении этапов */
+
+.process-auto-height {
+  min-width: 0;
+  overflow: hidden;
+
+  transition: height 380ms cubic-bezier(.2, .7, .2, 1);
+}
