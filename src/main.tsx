@@ -200,11 +200,6 @@ function App() {
     <a href="#main" className="skip-link" onClick={event => { event.preventDefault(); main.current?.focus(); }}>{siteText.navigation.skipLink}</a>
     <Header routes={routes} page={page}/>
     <main id="main" ref={main} tabIndex={-1}>{page === 'home' ? <Home/> : <Projects open={open}/>}</main>
-    <footer>
-      <span>{siteText.footer.copyright} {new Date().getFullYear()} {profile.name}</span>
-      <span>{siteText.footer.tagline}</span>
-      <a href="#/home">{siteText.navigation.home}</a>
-    </footer>
     {lightbox && <ImageLightbox images={lightbox.images} initialIndex={lightbox.index} close={() => setLightbox(null)}/>} 
   </>;
 }
