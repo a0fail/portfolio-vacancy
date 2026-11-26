@@ -9,7 +9,7 @@ export const siteText = {
     },
   },
   navigation: {
-    home: 'Обо мне', projects: 'Проекты', label: 'Основная навигация', skipLink: 'К содержимому',
+    home: 'About me', projects: 'Projects', label: 'Основная навигация', skipLink: 'К содержимому',
   },
   home: {
     heroEyebrow: 'Портфолио', firstName: 'Владимир', lastName: 'Волков', photoAlt: 'Владимир Волков',

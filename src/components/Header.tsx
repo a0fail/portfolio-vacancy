@@ -5,8 +5,8 @@ import { siteText } from '../data/siteText';
 interface Route { id: string; label: string }
 
 const mobileLabels: Record<string, string> = {
-  home: 'Обо мне',
-  projects: 'Проекты',
+  home: 'About me',
+  projects: 'Projects',
 };
 
 export function Header({ routes, page }: { routes: Route[]; page: string }) {
