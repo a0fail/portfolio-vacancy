@@ -5,40 +5,6 @@ import { facultyProcess, organizersProcess, teamsProcess } from './projectProces
 // Добавьте description в нужную категорию, чтобы показать описание.
 export const artworks: ArtCategory[] = [
   {
-    "id": "collages",
-    "category": "Коллажи",
-    "title": "Я\u00A0так чувствую.",
-    "order": 1,
-    "projects": [
-      {
-        "id": "collages-series",
-        "works": [
-          {
-            "id": "collages-images",
-            "images": [
-              {
-                "id": "panel_house",
-                "src": "assets/digital-art/pet collages/panel_house.webp",
-                "alt": "Панельный дом",
-                "caption": "«I am not human anymore» - Коллаж, вдохновлённый одноимённой песней, которую я\u00A0слушал на\u00A0повторе той осенью. Визуальная история о\u00A0выгорании и\u00A0отчуждении.",
-                "captionAccent": "«I am not human anymore»"
-              },
-              {
-                "id": "triad",
-                "src": "assets/digital-art/pet collages/triad.webp",
-                "alt": "Триада",
-                "caption": "«Триада» - Эмоциональный отклик после серии «24/7» сериала Sandman. Материалы: моё\u00A0фото картины Савинского, работа Гогена и\u00A0образ ангела Кабанеля.",
-                "captionAccent": "«Триада»"
-              }
-            ]
-          }
-        ]
-      }
-    ],
-    "description": "Когда мне хочется выплеснуть эмоции на\u00A0«холст», но\u00A0нет стилуса под\u00A0рукой - я\u00A0делаю коллажи.",
-    "accentText": "чувствую."
-  },
-  {
     "id": "faculty-day-2026",
     "category": "Мерч и\u00A0оформление мероприятий",
     "title": "День факультета · 2026",
